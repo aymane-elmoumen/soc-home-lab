@@ -1,0 +1,83 @@
+# ==============================================================================
+# SOC Home Lab - .gitignore
+# ==============================================================================
+
+# Virtual Machine Disks & VMware Files
+*.vmdk
+*.vmem
+*.vmsd
+*.vmsn
+*.vmss
+*.vmx
+*.vmxf
+*.nvram
+*.scoreboard
+*.vswp
+*.lck/
+*.lck
+*.ova
+*.ovf
+*.iso
+*.qcow2
+*.vdi
+*.vbox
+*.vbox-prev
+
+# SSH Keys, Certificates & Private Keys
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.pub
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+known_hosts*
+
+# Environment Files, Credentials & Tokens
+.env
+.env.*
+!.env.example
+*credentials*
+*secret*
+*secrets*
+*token*
+*.htpasswd
+authd.pass
+client.keys
+ossec-authd*
+
+# Sensitive Logs, PCAPs & Raw Telemetry
+*.log
+*.pcap
+*.pcapng
+*.cap
+*.evtx
+alerts.json*
+archives.json*
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Temporary & Archive Files
+*.tmp
+*.temp
+*.bak
+*.orig
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
