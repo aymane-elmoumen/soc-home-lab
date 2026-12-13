@@ -3,25 +3,25 @@
 ## Hypervisor
 
 - **Platform:** VMware *(Exact product/version, e.g., VMware Workstation Pro / Player / ESXi, to be confirmed)*
-- **Host Isolation:** Lab VMs are intended to operate in an isolated or controlled virtual network environment.
+- **Isolation:** Lab VMs are intended to run inside an isolated or controlled virtual network.
 
 ---
 
 ## Virtual Machine Inventory
 
-| VM Name | Operating System | Role | Status | vCPU | RAM | Disk | Network Mode |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Wazuh Server** | Ubuntu Server 22.04 LTS | Central SIEM (Wazuh Manager, Indexer, Dashboard) | **Active** | *TBD* | *TBD* | *TBD* | *TBD* |
-| **Ubuntu Client** | Ubuntu *(Version TBD)* | Monitored Linux Endpoint (Wazuh Agent) | **Active** | *TBD* | *TBD* | *TBD* | *TBD* |
-| **Kali Linux** | Kali Linux | Controlled Attacker Machine | **Planned** | *TBD* | *TBD* | *TBD* | *TBD* |
-| **pfSense** | pfSense | Firewall & Network Segmentation | **Planned** | *TBD* | *TBD* | *TBD* | *TBD* |
-| **Windows Endpoint** | Windows *(Version TBD)* | Monitored Windows Endpoint (Sysmon + Wazuh Agent) | **Planned** | *TBD* | *TBD* | *TBD* | *TBD* |
+| VM | Operating System | Role | Components | Status | vCPU | RAM | Disk | Network Mode |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **VM 1** | Ubuntu Server 22.04 LTS | **SOC / SIEM** | Wazuh Manager, Wazuh Indexer, Wazuh Dashboard | **Active** | *TBD* | *TBD* | *TBD* | *TBD* |
+| **VM 2** | Ubuntu Server | **Network Sensor** | Suricata IDS, Zeek, Wazuh Agent | **Planned** | *TBD* | *TBD* | *TBD* | *TBD* |
+| **VM 3** | Ubuntu Client | **Victim** | Wazuh Agent, SSH / test services | **Active** | *TBD* | *TBD* | *TBD* | *TBD* |
+| **VM 4** | Kali Linux | **Attacker** | Nmap, Security testing | **Planned** | *TBD* | *TBD* | *TBD* | *TBD* |
+| **Optional** | pfSense / Windows | **Firewall / Windows Endpoint** | pfSense / Sysmon + Wazuh Agent | **Planned** | *TBD* | *TBD* | *TBD* | *TBD* |
 
-> **Note:** Resource allocations (vCPU, RAM, disk size) and VMware network adapter modes marked *TBD* should be filled in after verifying the live VMware VM settings.
+> **Note:** Resource allocations (vCPU, RAM, disk size) and VMware network adapter modes marked *TBD* can be filled in after verifying the live VMware VM settings.
 
 ---
 
 ## Snapshot & Backup Practices
 
-- Take clean VMware snapshots before major configuration changes (e.g., before integrating Suricata, Zeek, or pfSense).
+- Take clean VMware snapshots before major configuration changes (e.g., before deploying VM 2 sensors or running Kali Linux simulations).
 - Never commit VMware `.vmdk`, `.vmx`, `.vmsn`, or `.vmem` files to Git (excluded via [`.gitignore`](../.gitignore)).
