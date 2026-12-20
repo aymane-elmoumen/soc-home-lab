@@ -1,17 +1,13 @@
-# Incident Reports (Planned)
+# Incident Reports
 
-> **Status:** Planned (No simulated incidents have been investigated yet)
+> **Status:** Active — Initial SSH brute-force detection report published.
+
+## Available Reports
+
+| Report | Attack / Scenario | Detection Source(s) | MITRE ATT&CK | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | SSH Brute-Force (`Hydra → Wazuh`) | Wazuh (`/var/log/auth.log`, rules `5760`, `5715`, custom rule `100100`) | `T1110` (Credential Access / Brute Force) | [01-ssh-bruteforce.md](01-ssh-bruteforce.md) |
 
 ## Overview
 
-This directory will contain structured SOC analyst incident reports written after executing controlled attack scenarios. Each report will document alert triage, timeline reconstruction, indicators of compromise (IOCs), MITRE ATT&CK mapping, and remediation/tuning recommendations.
-
-## Planned Report Template
-
-- **Incident ID & Date**
-- **Summary & Severity**
-- **Affected Assets**
-- **Detection Source(s)** (Wazuh, Suricata, Zeek, Sysmon)
-- **Timeline & Evidence**
-- **MITRE ATT&CK Mapping**
-- **Containment, Remediation & Detection Tuning**
+This directory contains structured SOC analyst incident reports written after executing controlled attack scenarios, documenting alert triage, evidence, MITRE ATT&CK mapping, and detection tuning.

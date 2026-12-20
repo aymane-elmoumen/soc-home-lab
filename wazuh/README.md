@@ -6,7 +6,7 @@
 
 ## Current Status
 
-- [x] Wazuh installed on **Ubuntu Server 22.04 LTS**
+- [x] Wazuh installed on **Ubuntu Server 24.04.3 LTS**
 - [x] **Wazuh Dashboard** accessed and operational
 - [x] **Ubuntu Client** enrolled with the Wazuh Agent
 - [x] Agent verified as **Active** in the dashboard

@@ -2,14 +2,14 @@
 
 ## Objective
 
-Deploy a centralized Wazuh SIEM server on **Ubuntu Server 22.04 LTS** within **VMware** to collect, index, analyze, and visualize security telemetry from lab endpoints.
+Deploy a centralized Wazuh SIEM server on **Ubuntu Server 24.04.3 LTS** within **VMware** to collect, index, analyze, and visualize security telemetry from lab endpoints.
 
 ---
 
 ## Environment
 
 - **Hypervisor:** VMware
-- **Operating System:** Ubuntu Server 22.04 LTS
+- **Operating System:** Ubuntu Server 24.04.3 LTS
 - **Role:** All-in-one Wazuh Central Server
 
 ---
@@ -29,7 +29,7 @@ A standard single-node Wazuh deployment consists of four core components:
 
 ### Verified Implementation Status
 
-- Wazuh has been installed on **Ubuntu Server 22.04 LTS**.
+- Wazuh has been installed on **Ubuntu Server 24.04.3 LTS**.
 - The **Wazuh Dashboard** has been successfully accessed.
 
 ### Commands & Installation Method
@@ -42,7 +42,7 @@ Once confirmed, record the exact commands used here (redacting any generated pas
 
 ## Service Verification
 
-To verify that all core Wazuh services are running on Ubuntu Server 22.04 LTS, standard service checks include:
+To verify that all core Wazuh services are running on Ubuntu Server 24.04.3 LTS, standard service checks include:
 
 ```bash
 sudo systemctl status wazuh-manager
