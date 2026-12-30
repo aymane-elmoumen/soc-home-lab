@@ -8,7 +8,7 @@
 [![Wazuh](https://img.shields.io/badge/Wazuh-SIEM%20%26%20XDR-0094D4?style=for-the-badge&logo=wazuh&logoColor=white)](https://wazuh.com/)
 [![Ubuntu](https://img.shields.io/badge/Ubuntu-Server%20%26%20Client-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
 [![Suricata](https://img.shields.io/badge/Suricata-NIDS%20Active-EF5350?style=for-the-badge)](https://suricata.io/)
-[![Zeek](https://img.shields.io/badge/Zeek-Planned%20NSM-2E86C1?style=for-the-badge)](https://zeek.org/)
+[![Zeek](https://img.shields.io/badge/Zeek-NSM%20Active-2E86C1?style=for-the-badge)](https://zeek.org/)
 [![Kali Linux](https://img.shields.io/badge/Kali%20Linux-Attacker%20VM-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)](https://www.kali.org/)
 
 [Objectives](#-project-objectives) •
@@ -43,7 +43,7 @@ flowchart TB
         WI["Wazuh Indexer"]
         WD["Wazuh Dashboard"]
         SUR["Suricata IDS"]
-        ZEEK["Zeek (Planned)"]
+        ZEEK["Zeek"]
     end
 
     subgraph VM2["💻 VM 2 — Ubuntu Client (Victim) [Active Agent]"]
@@ -61,7 +61,7 @@ flowchart TB
 
 | VM | Role | Components | Status |
 | :--- | :--- | :--- | :--- |
-| **VM 1 — Ubuntu Server 24.04.3 LTS** | **SOC / SIEM + Network Sensors** | Wazuh Manager, Wazuh Indexer, Wazuh Dashboard, Suricata IDS, Zeek *(Planned)* | 🟢 **Wazuh & Suricata Completed** |
+| **VM 1 — Ubuntu Server 24.04.3 LTS** | **SOC / SIEM + Network Sensors** | Wazuh Manager, Wazuh Indexer, Wazuh Dashboard, Suricata IDS, Zeek | 🟢 **Completed (Wazuh, Suricata, Zeek)** |
 | **VM 2 — Ubuntu Client** | **Victim / Endpoint** | Wazuh Agent, SSH / test services | 🟢 **Agent Connected** |
 | **VM 3 — Kali Linux** | **Attacker** | Hydra, Nmap, Security testing tools | 🟢 **Active (SSH Test)** |
 
@@ -78,8 +78,7 @@ flowchart TB
 | **VM 3 — Kali Linux (Attacker)** | 🟢 **Completed (SSH Test)** | Executed SSH brute-force attack against VM 2 using Hydra; detected via default & custom Wazuh rules (`T1110`). |
 | **SOC Expansion & Documentation** | 🔵 **In Progress** | Refining 3-VM architecture docs and preparing co-located network sensor deployment. |
 | **Suricata IDS (Co-located on VM 1)** | 🟢 **Completed** | Inspects traffic between Kali and Ubuntu Victim; `eve.json` ingested into Wazuh with custom rule `100200` (`T1110`). |
-| **Zeek (Co-located on VM 1)** | 🟡 **Planned** | Network traffic analysis and metadata logging on VM 1. |
-| **pfSense / Sysmon / Additional Reports** | 🟡 **Planned** | Optional firewall segmentation, Windows telemetry, and further SOC write-ups. |
+| **Zeek (Co-located on VM 1)** | 🟢 **Completed** | Deep protocol analysis on VM 1; SSH brute-force (`100300`, `T1110`) and DNS exfiltration (`100310`, `T1048`) detected via Wazuh. |
 
 ---
 
@@ -91,10 +90,8 @@ flowchart TB
 | ![Wazuh](https://img.shields.io/badge/Wazuh%20SIEM-0094D4?style=flat-square&logo=wazuh&logoColor=white) | Central SIEM (Manager, Indexer, Dashboard) and endpoint agents | 🟢 Completed |
 | ![Ubuntu](https://img.shields.io/badge/Ubuntu%20Linux-E95420?style=flat-square&logo=ubuntu&logoColor=white) | OS for VM 1 (Ubuntu Server 24.04.3 LTS) and VM 2 (Ubuntu Client) | 🟢 Active |
 | ![Suricata](https://img.shields.io/badge/Suricata%20IDS-EF5350?style=flat-square) | Signature-based Network Intrusion Detection (co-located on VM 1) | 🟢 Completed |
-| ![Zeek](https://img.shields.io/badge/Zeek%20NSM-2E86C1?style=flat-square) | Network traffic analysis and metadata logging (co-located on VM 1) | 🟡 Planned |
+| ![Zeek](https://img.shields.io/badge/Zeek%20NSM-2E86C1?style=flat-square) | Network traffic analysis and metadata logging (co-located on VM 1) | 🟢 Completed |
 | ![Kali Linux](https://img.shields.io/badge/Kali%20Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white) | Controlled adversary simulation (Hydra, Nmap, security testing) on VM 3 | 🟢 Active (SSH Test) |
-| ![pfSense](https://img.shields.io/badge/pfSense-212121?style=flat-square&logo=pfsense&logoColor=white) | Planned firewall & network segmentation | 🟡 Planned |
-| ![Sysmon](https://img.shields.io/badge/Sysmon-0078D6?style=flat-square&logo=windows&logoColor=white) | Planned Windows endpoint telemetry | 🟡 Planned |
 
 ---
 
@@ -104,7 +101,7 @@ flowchart TB
 - [x] **Phase 2 — Victim Endpoint Onboarding:** Enroll VM 2 (Ubuntu Client) with the Wazuh Agent; confirm **Active** status and alert ingestion.
 - [x] **Phase 3 — Initial Attack Validation:** Execute an SSH brute-force attack from VM 3 (Kali Linux) against VM 2 and validate detection with default and custom MITRE ATT&CK rules.
 - [x] **Phase 4 — Co-located Suricata NIDS (VM 1):** Deploy Suricata IDS on VM 1 with Emerging Threats Open + custom rules, ingest `eve.json` into Wazuh, and validate layered detection.
-- [ ] **Phase 5 — Zeek, Firewall, Windows & Additional Simulations:** Deploy Zeek on VM 1, integrate pfSense segmentation and Windows Sysmon telemetry, and publish additional SOC incident reports.
+- [x] **Phase 5 — Co-located Zeek NSM (VM 1):** Deploy Zeek on VM 1 with JSON logging and Community ID, correlating SSH brute-force (`100300`) and DNS exfiltration (`100310`) in Wazuh.
 
 ---
 
@@ -132,6 +129,16 @@ One attack detected at two layers: network (rule 100200) and host (rule 100100).
 
 > 📖 Full Suricata setup, custom rules, & screenshots: [suricata/README.md](suricata/README.md)
 
+### Three-Layer Correlation & Protocol Visibility (Zeek → Wazuh)
+
+Zeek provides deep protocol-level visibility on VM 1 alongside Suricata and the Wazuh host agent, detecting both SSH brute-force (`100300`, `T1110`) and DNS exfiltration (`100310`, `T1048`).
+
+One brute-force attack detected independently by three tools: the Wazuh host agent (rule 100100), Suricata (rule 100200), and Zeek (rule 100300) — all within seconds of each other.
+
+![Three-layer correlation across Wazuh, Suricata, and Zeek](zeek/screenshots/05-three-layer-correlation.png)
+
+> 📖 Full Zeek setup, custom rules, & screenshots: [zeek/README.md](zeek/README.md)
+
 ---
 
 ## 📖 Documentation
@@ -141,9 +148,7 @@ One attack detected at two layers: network (rule 100200) and host (rule 100100).
 | **Architecture** | 3-VM topology & VMware configuration | [Network Architecture](architecture/network-architecture.md) · [VM Config](architecture/vm-configuration.md) |
 | **Wazuh SIEM** | Overview, installation, and agent setup | [Wazuh Overview](wazuh/README.md) · [Installation](wazuh/installation.md) · [Agent Config](wazuh/agent-configuration.md) |
 | **Suricata** | NIDS deployment, custom rules, & screenshots on VM 1 | [Suricata](suricata/README.md) |
-| **Zeek** | Planned NSM deployment on VM 1 | [Zeek](zeek/README.md) |
-| **pfSense** | Planned firewall & segmentation | [pfSense](pfsense/README.md) |
-| **Sysmon** | Planned Windows endpoint monitoring | [Sysmon](sysmon/README.md) |
+| **Zeek** | NSM deployment, custom rules, & screenshots on VM 1 | [Zeek](zeek/README.md) |
 | **Attack Scenarios** | Completed & planned Kali Linux simulations | [Attack Scenarios](attack-scenarios/README.md) |
 | **Incident Reports** | SSH brute-force write-up & SOC reports | [SSH Brute-Force Report](incident-reports/01-ssh-bruteforce.md) · [Index](incident-reports/README.md) |
 

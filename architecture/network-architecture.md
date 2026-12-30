@@ -9,8 +9,7 @@ This document describes the **three-VM architecture** of the **SOC Home Lab** ho
 ## Three-VM Design
 
 1. **VM 1 — Ubuntu Server 24.04.3 LTS (`SOC / SIEM + Network Sensors`)**
-   - Currently runs **Wazuh Manager**, **Wazuh Indexer**, and **Wazuh Dashboard** *(Completed)*.
-   - Will also host **Suricata IDS** and **Zeek** directly on the same server *(Planned)*.
+   - Currently runs **Wazuh Manager**, **Wazuh Indexer**, **Wazuh Dashboard**, **Suricata IDS**, and **Zeek** *(Completed)*.
 2. **VM 2 — Ubuntu Client (`Victim / Endpoint`)**
    - Monitored endpoint running the **Wazuh Agent** and **SSH / test services** *(Active)*.
    - Actively sends host telemetry and security alerts to VM 1.
@@ -25,8 +24,8 @@ flowchart TB
         WM["Wazuh Manager"]
         WI["Wazuh Indexer"]
         WD["Wazuh Dashboard"]
-        SUR["Suricata IDS (Planned)"]
-        ZEEK["Zeek (Planned)"]
+        SUR["Suricata IDS"]
+        ZEEK["Zeek"]
     end
 
     subgraph VM2["VM 2 — Ubuntu Client (Victim)"]

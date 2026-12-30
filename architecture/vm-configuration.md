@@ -11,10 +11,9 @@
 
 | VM | Operating System | Role | Components | Status | vCPU | RAM | Disk | Network Mode |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **VM 1** | Ubuntu Server 24.04.3 LTS | **SOC / SIEM + Network Sensors** | Wazuh Manager, Wazuh Indexer, Wazuh Dashboard, Suricata IDS *(Planned)*, Zeek *(Planned)* | **Active** | *TBD* | *TBD* | *TBD* | *TBD* |
+| **VM 1** | Ubuntu Server 24.04.3 LTS | **SOC / SIEM + Network Sensors** | Wazuh Manager, Wazuh Indexer, Wazuh Dashboard, Suricata IDS, Zeek | **Active** | *TBD* | *TBD* | *TBD* | *TBD* |
 | **VM 2** | Ubuntu Client | **Victim / Endpoint** | Wazuh Agent, SSH / test services | **Active** | *TBD* | *TBD* | *TBD* | *TBD* |
 | **VM 3** | Kali Linux | **Attacker** | Hydra, Nmap, Security testing | **Active (SSH Test)** | *TBD* | *TBD* | *TBD* | *TBD* |
-| **Optional** | pfSense / Windows | **Firewall / Windows Endpoint** | pfSense / Sysmon + Wazuh Agent | **Planned** | *TBD* | *TBD* | *TBD* | *TBD* |
 
 > **Note:** Resource allocations (vCPU, RAM, disk size) and VMware network adapter modes marked *TBD* can be filled in after verifying the live VMware VM settings.
 
